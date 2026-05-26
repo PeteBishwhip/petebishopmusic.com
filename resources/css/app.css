@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme inline {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bowlby One', 'Archivo Black', ui-sans-serif, sans-serif;
+    --font-hand: 'Caveat', 'Bradley Hand', cursive;
+    --font-retro: 'VT323', ui-monospace, monospace;
+    --font-classy: 'DM Serif Display', ui-serif, Georgia, serif;
+
+    --color-paper: #f4ecd6;
+    --color-paper-warm: #f8f1dc;
+    --color-paper-deep: #ebe1c4;
+    --color-bg: #1a1612;
+    --color-bg-warm: #241d17;
+    --color-bg-deep: #100c08;
+    --color-ink: #0d0d0d;
+    --color-ink-soft: #2a2520;
+    --color-hivis: #f2e60d;
+    --color-hivis-deep: #d6cb09;
+    --color-hot-pink: #ff3d8e;
+    --color-pink-soft: #ffc6dc;
+    --color-cobalt: #2e5bff;
+    --color-cobalt-deep: #1a3fc2;
+    --color-acid: #4dff7a;
+    --color-imessage-blue: #1d8dff;
+    --color-imessage-grey: #e6e5ea;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Cards that look like physical paper pinned to the dark board */
+.cream-card,
+.polaroid {
+    color: var(--color-ink);
+}
+
+::selection {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+}
+
+@layer utilities {
+    /* Grain — adds cream noise atop the dark board */
+    .grain-overlay::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 70;
+        opacity: 0.18;
+        mix-blend-mode: screen;
+        background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.96, 0 0 0 0 0.92, 0 0 0 0 0.84, 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    /* Highlighter swipe behind text */
+    .hl-yellow {
+        background: linear-gradient(
+            180deg,
+            transparent 56%,
+            var(--color-hivis) 56%,
+            var(--color-hivis) 92%,
+            transparent 92%
+        );
+        padding: 0 4px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+    .hl-pink {
+        background: linear-gradient(
+            180deg,
+            transparent 56%,
+            var(--color-hot-pink) 56%,
+            var(--color-hot-pink) 92%,
+            transparent 92%
+        );
+        padding: 0 4px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+    .hl-acid {
+        background: linear-gradient(
+            180deg,
+            transparent 56%,
+            var(--color-acid) 56%,
+            var(--color-acid) 92%,
+            transparent 92%
+        );
+        padding: 0 4px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+    /* Cobalt highlight — for use on the dark board with cream/white text */
+    .hl-cobalt {
+        background: linear-gradient(
+            180deg,
+            transparent 56%,
+            var(--color-cobalt) 56%,
+            var(--color-cobalt) 92%,
+            transparent 92%
+        );
+        padding: 0 4px;
+        color: #ffffff;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
+    /* Scribble underline (hand-drawn squiggle SVG) */
+    .scribble-under {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'><path d='M2 7 Q 15 1, 30 7 T 60 7 T 90 7 T 118 7' fill='none' stroke='%23ff3d8e' stroke-width='2.5' stroke-linecap='round'/></svg>");
+        background-repeat: repeat-x;
+        background-position: 0 100%;
+        background-size: 120px 10px;
+        padding-bottom: 12px;
+    }
+    .scribble-under-blue {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'><path d='M2 7 Q 15 1, 30 7 T 60 7 T 90 7 T 118 7' fill='none' stroke='%232e5bff' stroke-width='2.5' stroke-linecap='round'/></svg>");
+        background-repeat: repeat-x;
+        background-position: 0 100%;
+        background-size: 120px 10px;
+        padding-bottom: 12px;
+    }
+
+    /* Tape strip — translucent yellowish */
+    .tape-strip {
+        background: rgba(242, 230, 13, 0.55);
+        box-shadow:
+            inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+            0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    .tape-clear {
+        background: rgba(255, 255, 255, 0.35);
+        box-shadow:
+            inset 0 0 0 1px rgba(0, 0, 0, 0.04),
+            0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Polaroid */
+    .polaroid {
+        background: #ffffff;
+        padding: 12px 12px 44px;
+        box-shadow:
+            0 1px 0 rgba(0, 0, 0, 0.05),
+            6px 8px 18px rgba(13, 13, 13, 0.18);
+    }
+
+    /* Sticker (rounded chunky element with shadow) */
+    .sticker {
+        box-shadow:
+            0 0 0 1.5px rgba(13, 13, 13, 0.85),
+            3px 3px 0 0 rgba(13, 13, 13, 0.95);
+    }
+
+    /* Browser window chrome */
+    .browser-chrome {
+        background: #d8d3c3;
+        border: 1.5px solid var(--color-ink);
+        box-shadow: 5px 5px 0 0 var(--color-ink);
+    }
+
+    /* Animations */
+    @keyframes wiggle {
+        0%,
+        100% {
+            transform: rotate(var(--rot, -3deg));
+        }
+        50% {
+            transform: rotate(calc(var(--rot, -3deg) + 1.5deg));
+        }
+    }
+    .wiggle {
+        animation: wiggle 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) rotate(var(--rot, 0deg));
+        }
+        50% {
+            transform: translateY(-6px) rotate(var(--rot, 0deg));
+        }
+    }
+    .float {
+        animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+        0%,
+        49% {
+            opacity: 1;
+        }
+        50%,
+        100% {
+            opacity: 0;
+        }
+    }
+    .blink {
+        animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes marquee {
+        from {
+            transform: translate3d(0, 0, 0);
+        }
+        to {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+    .marquee-track {
+        animation: marquee 30s linear infinite;
+    }
+    .marquee-track-rev {
+        animation: marquee 45s linear infinite reverse;
+    }
+
+    @keyframes pulse-dot {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.4;
+        }
+    }
+    .pulse-dot {
+        animation: pulse-dot 1.2s ease-in-out infinite;
+    }
+
+    /* Font helpers */
+    .font-display {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+    }
+    .font-hand {
+        font-family: var(--font-hand);
+    }
+    .font-retro {
+        font-family: var(--font-retro);
+    }
+    .font-classy {
+        font-family: var(--font-classy);
+    }
+}
